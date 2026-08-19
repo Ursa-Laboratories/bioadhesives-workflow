@@ -1,20 +1,44 @@
+# ASMI deck: SBS 96-well plate in the bear-den-asmi deck-origin frame.
+#
+# Recalibrated on the machine 2026-08-19 16:34, paired with the 2026-08-19
+# 16:13 gantry deck-origin calibration in gantry/asmi_gantry.yaml. The two
+# calibrations must be updated together -- the 2026-07-30 anchors (A1 at
+# 371.5, 363.073, 79.0) were measured against a different deck origin (60 mm
+# block, Z frame 33-113) and are unusable here: that Z alone sits above the
+# new 48.548 mm ceiling.
+#
+# A1 was jogged to the plate rim with the ASMI tip at machine WPos
+# (X=7.79, Y=191.11, Z=14.642); A2 is one column over at +9 mm in Y.
+# Columns advance +Y, rows advance +X.
+#
+# NOTE: the machine's own ~/cubos-data/configs/deck/panda-deck.yaml records
+# these same two points with X and Y transposed (a1 x=191.11 y=7.79). That
+# file is wrong -- CubOS reads calibration x/y straight through as deck-frame
+# X/Y, so the transposed form puts rows B-H at negative Y, outside the
+# working volume. The values below are the de-transposed ones, taken from the
+# gantry position log at the moment each point was touched.
+#
+# Two fields are intentionally absent so this file validates against BOTH the
+# pre-monorepo CubOS in the station worker on :8000 and current CubOS:
+#   - `load_name`: rejected by both schemas (it was stale in the old file).
+#   - `well_attributes` (diameter 6.86, flat bottom): accepted only by current
+#     CubOS. Re-add once the station worker is on current CubOS.
 labware:
   plate:
-    load_name: sbs_96_wellplate
     name: asmi_96_well_deck_origin
     model_name: asmi_96_well_deck_origin
+    type: well_plate
     calibration:
       a1:
-        x: 335.0
-        y: 14.5
-        z: 18.5
+        x: 7.79
+        y: 191.11
+        z: 14.65
       a2:
-        x: 326.0
-        y: 14.5
-        z: 18.5
+        x: 7.79
+        y: 200.11
+        z: 14.65
     x_offset: 9
     y_offset: 9
-    type: well_plate
     rows: 8
     columns: 12
     capacity_ul: 200
@@ -22,3 +46,4 @@ labware:
     length: 127.76
     width: 85.47
     height: 14.35
+    well_depth: 10.67
