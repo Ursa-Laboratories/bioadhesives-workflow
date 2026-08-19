@@ -182,6 +182,34 @@ The station URLs, Opentrons URL, timeouts, and `base_protocol` values inside
 `configs/controller.yaml` are kept as config metadata, but this manual workflow
 uses the values in `settings.py` for those runtime decisions.
 
+### ASMI Station Hardware
+
+`configs/gantry/asmi_gantry.yaml` and `configs/deck/asmi_deck.yaml` track the
+ASMI machine (`bear-den-asmi`, 10.210.29.17), which is a Genmitsu 4040-PRO MAX
+("cub_xl v2") since the 4030 was swapped out on 2026-07-22. Both files mirror
+the machine's own calibration output as of 2026-08-19:
+
+- gantry: `~/cubos-data/configs/gantry/bear_den_asmi.yaml` (16:13 deck-origin
+  calibration, 35 mm block) — 386.78 x 383.435 x 48.548 mm working volume
+- deck: the 16:34 plate calibration — A1 at deck-frame (7.79, 191.11, 14.65),
+  columns +Y, rows +X
+
+The gantry and deck calibrations are a matched pair: the deck-origin
+calibration defines the frame the deck anchors are measured in, so recalibrate
+and re-copy both together. The pre-4040 files are kept as
+`*.yaml.bak-pre-4040`.
+
+Two keys are deliberately omitted so the same YAML validates against both the
+pre-monorepo CubOS in the station worker on port `8000` and current CubOS:
+`origin_policy` (gantry, defaults to `deck_origin` anyway) and
+`well_attributes` (deck). `load_name` was dropped from the deck file because
+both schemas reject it.
+
+The automated flow's `ASMI_SLIDE_IN_POSITION` / `ASMI_SLIDE_OUT_POSITION` in
+`automated_bioadhesives_workcell/settings.py` are xArm base-frame poses, not
+gantry coordinates, so they are not derivable from these files. Re-teach them
+against the current plate seat before running the automated flow on hardware.
+
 ## Layout
 
 Repo-level files and directories:
